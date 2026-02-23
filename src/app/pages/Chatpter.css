@@ -1,0 +1,16 @@
+.image {
+	width: 100%;
+}
+
+.image_container {
+	width: 25vh;
+}
+
+@media screen and(min-width:600px) {
+	.image {
+		width: 80%;
+	}
+	.image_container {
+		width: 20vh;
+	}
+}

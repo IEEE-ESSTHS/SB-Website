@@ -7,7 +7,7 @@ import MultimediaDepartment from "../components/MultimediaDepartment";
 
 export default function TeamPage() {
 	return (
-		<div>
+		<div className="py-10 md:py-20">
 			<div className="mb-12">
 				<ExCom />
 			</div>

@@ -1,0 +1,13 @@
+@keyframes glossSweep {
+  0% {
+    transform: rotate(20deg) translate(-100%, -100%);
+  }
+  100% {
+    transform: rotate(20deg) translate(100%, 100%);
+  }
+}
+
+/* Only run animation on hover */
+.group:hover > div {
+  animation: glossSweep 1s ease-out forwards;
+}

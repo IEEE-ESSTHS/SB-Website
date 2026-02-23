@@ -1,0 +1,130 @@
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
+
+export function EventSb({ chapter }) {
+	const [expandedIndex, setExpandedIndex] = useState(null);
+	const scrollRef = useRef(null);
+
+	useEffect(() => {
+		const scrollContainer = scrollRef.current;
+		if (!scrollContainer) return;
+
+		let scrollSpeed = 1; // Adjust scrolling speed
+		const scroll = () => {
+			if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth / 2) {
+				scrollContainer.scrollLeft -= scrollContainer.scrollWidth / 2; // Smooth reset
+			}
+			scrollContainer.scrollLeft += scrollSpeed;
+		};
+
+		const interval = setInterval(scroll, 30);
+		return () => clearInterval(interval);
+	}, []);
+
+	if (chapter.length === 0) return null;
+
+	const sortedEvents = [...chapter]
+		.filter((event) => event["Event Date"])
+		.map((event) => ({ ...event, parsedDate: new Date(event["Event Date"]) }))
+		.sort((a, b) => b.parsedDate - a.parsedDate);
+
+	// Duplicate events for infinite scrolling effect
+	const infiniteEvents = [...sortedEvents, ...sortedEvents];
+
+	return (
+		<>
+			{expandedIndex !== null && (
+				<div className="fixed inset-0 z-10 flex h-full w-full items-center justify-center bg-black bg-opacity-50 p-4 backdrop-blur-md">
+					<div
+						className="absolute inset-0"
+						onClick={() => setExpandedIndex(null)}
+					></div>
+
+					<motion.div
+						initial={{ opacity: 0, scale: 0.95 }}
+						animate={{ opacity: 1, scale: 1 }}
+						transition={{ duration: 0.3 }}
+						className="relative z-50 mx-4 flex w-full max-w-3xl flex-col items-center justify-center rounded-lg bg-white p-4 text-center shadow-xl dark:bg-gray-900 sm:p-6"
+					>
+						<div
+							className="background_events mb-4 h-40 w-full rounded bg-cover bg-center sm:h-60 md:h-80"
+							style={{
+								backgroundImage: `url(${sortedEvents[expandedIndex]["Event_image"]})`,
+							}}
+						></div>
+						<button
+							onClick={() => setExpandedIndex(null)}
+							className="absolute right-4 top-2 text-2xl font-bold text-gray-500 hover:text-gray-800 dark:hover:text-gray-300 sm:right-6 sm:top-4 sm:text-3xl"
+						>
+							×
+						</button>
+						<h2 className="px-2 text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">
+							{sortedEvents[expandedIndex]["Event Title"]}
+						</h2>
+						<p className="mt-2 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+							{sortedEvents[expandedIndex].parsedDate.toDateString()}
+						</p>
+						<a
+							href={sortedEvents[expandedIndex]["Event URL"]}
+							target="_blank"
+							rel="noreferrer"
+							className="mt-4 rounded-lg bg-blue-500 px-4 py-2 text-sm text-white transition hover:bg-blue-600 sm:mt-6 sm:px-6 sm:py-3 sm:text-base"
+						>
+							View Event
+						</a>
+					</motion.div>
+				</div>
+			)}
+
+			<div className="flex flex-col items-center py-6 sm:py-10">
+				<motion.div
+					initial={{ opacity: 0, y: -50 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.8 }}
+					className="mb-4 px-4 text-center text-2xl font-bold sm:mb-6 sm:text-3xl md:text-4xl"
+				>
+					Past Events
+				</motion.div>
+
+				<div
+					ref={scrollRef}
+					className="custom-scrollbar relative flex w-full space-x-3 overflow-x-auto scroll-smooth p-2 sm:space-x-4 sm:p-4 md:space-x-6"
+				>
+					{infiniteEvents.map((event, index) => (
+						<motion.div
+							key={`${event["Event Title"]}-${index}`}
+							className="flex min-w-[16rem] flex-col items-center justify-center rounded-lg p-4 text-center shadow-lg transition-all ease-in-out hover:shadow-xl dark:bg-gray-800 sm:min-w-[20rem] sm:p-6 md:min-w-[24rem] md:p-8 lg:min-w-[30rem] lg:p-10"
+							whileHover={{ scale: 1.02 }}
+							loading="lazy"
+						>
+							<div
+								className="background_events h-32 w-full rounded bg-cover bg-center sm:h-40 md:h-48 lg:h-60"
+								style={{ backgroundImage: `url(${event["Event_Image"]})` }}
+								loading="lazy"
+							></div>
+
+							{/* Event details - shown on larger screens */}
+						</motion.div>
+					))}
+				</div>
+
+				<style jsx>{`
+					.custom-scrollbar::-webkit-scrollbar {
+						display: none;
+					}
+					.custom-scrollbar {
+						-ms-overflow-style: none; /* IE and Edge */
+						scrollbar-width: none; /* Firefox */
+						-webkit-overflow-scrolling: touch;
+					}
+					.line-clamp-2 {
+						display: -webkit-box;
+						-webkit-line-clamp: 2;
+						-webkit-box-orient: vertical;
+						overflow: hidden;
+					}
+				`}</style>
+			</div>
+		</>
+	);
+}

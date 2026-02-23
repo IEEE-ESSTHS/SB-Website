@@ -4,24 +4,53 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 import routes from "../routes";
+import { useParams } from "react-router-dom";
+import DarkModeToggle from './DarkModeToggle'
+import { useEffect } from "react";
+
 import NavModal from "./NavModal";
+
+import "./Navigation.css";
 
 export default function Navigation() {
 	const [toggleModal, setToggleModal] = useState(false);
+	const [currentIcon, setcurrentIcon] = useState(
+		"../../assets/logo/rsz_d2ycfxl.png"
+	);
 
+	const { chapterSlug } = useParams();
+	useEffect(() => {
+		const faviconMap = {
+			"/": `/assets/logo/rsz_d2ycfxl.png`,
+			"cs": "/assets/logos/cs.png",
+			"wie": "/assets/logos/wie.png",
+			"sight": "/assets/logos/sight.png",
+			"aess": "/assets/logos/aess.png",
+			"iip": "/assets/logos/iip.png",
+			"ras": "/assets/logos/ras.png",
+		};
+		console.log("chapterSlug", chapterSlug);
+
+		if (chapterSlug) {
+			setcurrentIcon(faviconMap[chapterSlug]);
+		} else {
+			setcurrentIcon("../../assets/logo/rsz_d2ycfxl.png");
+		}
+		// Default favicon
+	}, [chapterSlug]);
 	return (
 		<div>
-			<nav className="rounded border-gray-200 px-4 py-2.5 sm:px-8">
-				<div className="container mx-auto flex flex-wrap items-center justify-between">
+			<nav className="nav-background border-color-[#ffffff] border-[#7f9ab3]-300 fixed z-20 w-full rounded border border-b-2  px-2 py-1 backdrop-blur-lg sm:px-8">
+				<div className="mx-auto flex flex-wrap items-center justify-between md:px-20">
 					<Link to="/" className="flex items-center">
 						<img
-							loading="eager"
-							src={"/assets/logo/rsz_d2ycfxl.png"}
-							className={`mr-3 h-10 sm:h-12`}
+							loading="lazy"
+							src={currentIcon}
+							className="mr-3 h-12 sm:h-8 md:h-12 dark:invert dark:brightness-0 dark:hue-rotate-180"
 							alt="IEEE ESSTHS"
 						/>
 					</Link>
-					<div className="fontt-['space_mono'] flex items-center gap-2">
+					<div className="flex items-center gap-2 ">
 						<div className="hidden w-auto items-center justify-between lg:flex">
 							<ul className="flex flex-col rounded-lg border border-gray-100 p-4 dark:border-gray-700 md:mt-0 md:flex-row md:border-0 md:text-sm md:font-medium">
 								{routes
@@ -31,9 +60,9 @@ export default function Navigation() {
 											<NavLink
 												className={({ isActive, isPending }) =>
 													twMerge(
-														"hover: focus: block p-4 px-4 text-gray-600 transition-all duration-75 hover:font-bold focus:font-bold dark:text-gray-400 dark:hover:text-gray-200",
+														"hover: focus: block p-4 px-4  transition-all duration-75 hover:font-bold focus:font-bold dark:text-white-200 dark:hover:text-gray-200",
 														isActive
-															? "font-bold text-black dark:text-gray-200"
+															? "font-bold text-blue-600 dark:text-white dark:underline"
 															: isPending
 															? ""
 															: ""
@@ -49,9 +78,9 @@ export default function Navigation() {
 									<NavLink
 										className={({ isActive, isPending }) =>
 											twMerge(
-												"hover: focus: block p-4 px-4 text-gray-600 transition-all duration-75 hover:font-bold focus:font-bold dark:text-gray-400 dark:hover:text-gray-200",
+												"hover: focus: block p-4 px-4  transition-all duration-75 hover:font-bold focus:font-bold dark:text-gray-400 dark:hover:text-gray-200",
 												isActive
-													? "font-bold text-black dark:text-gray-200"
+													? "font-bold text-blue-600 dark:text-white"
 													: isPending
 													? ""
 													: ""
@@ -83,10 +112,17 @@ export default function Navigation() {
 							</ul>
 						</div>
 
+						{true && (
+							<div className="block">
+								{/* <ThemeToggle /> */}
+								       <DarkModeToggle />
+							</div>
+						)}
+
 						<Link
 							target="_blank"
 							to="https://forms.gle/rWezNMjFbYPWCmWk8"
-							className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 p-0.5 text-sm font-medium  transition-shadow hover:text-white focus:outline-none focus:ring-4 focus:ring-purple-200 group-hover:from-purple-500 group-hover:to-pink-500  dark:focus:ring-purple-800"
+							className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-700 to-[#3c7cec] p-0.5 text-sm font-medium  transition-shadow hover:text-white focus:outline-none focus:ring-4 focus:ring-purple-200 group-hover:from-purple-500 group-hover:to-pink-500  dark:focus:ring-purple-800"
 						>
 							{/* <button
 								type="button"
@@ -104,6 +140,8 @@ export default function Navigation() {
 						>
 							Get started
 						</button> */}
+
+						{/* <ThemeToggle /> */}
 
 						<button
 							data-collapse-toggle="navbar-cta"

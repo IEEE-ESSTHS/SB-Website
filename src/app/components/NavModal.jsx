@@ -62,7 +62,7 @@ export default function NavModal({ setToggleModal, toggleModal }) {
 									>
 										{/* open from right */}
 										{/* <div className="absolute top-0 left-0 -ml-8 flex pt-4 pr-2 sm:-ml-10 sm:pr-4"> */}
-										<div className="absolute top-0 right-0 -mr-8 flex pt-4 pl-2 sm:-mr-10 sm:pl-4">
+										<div className="absolute right-0 top-0 -mr-8 flex pl-2 pt-4 sm:-mr-10 sm:pl-4">
 											<button
 												type="button"
 												className="rounded-md text-gray-300 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
@@ -133,7 +133,8 @@ export default function NavModal({ setToggleModal, toggleModal }) {
 													<FontAwesomeIcon icon={faInstagram} />
 												</a>
 												<a
-													href="https://www.linkedin.com/in/ieee-essths-student-branch-58337b213/"
+													href="
+https://www.linkedin.com/company/ieee-essths-student-branch/?viewAsMember=true"
 													target="_blank"
 													rel="noreferrer"
 													className="text-gray-600 dark:text-gray-400"
@@ -142,7 +143,7 @@ export default function NavModal({ setToggleModal, toggleModal }) {
 													<FontAwesomeIcon icon={faLinkedin} />
 												</a>
 												<a
-													href="https://github.com/hichemfantar/IEEE-ESSTHS-SB-Website"
+													href="https://github.com/IEEE-ESSTHS"
 													target="_blank"
 													rel="noreferrer"
 													className="text-gray-600 dark:text-gray-400"
@@ -153,7 +154,7 @@ export default function NavModal({ setToggleModal, toggleModal }) {
 											</div>
 										</div>
 										<div className="mt-2 px-4 text-start font-semibold sm:px-6">
-											Designed by Hichem Fantar
+											Designed by a tired Momos
 											{/* <img src={signature} className="mr-3 h-8 dark:invert" alt="TSYP 11" /> */}
 										</div>
 									</div>

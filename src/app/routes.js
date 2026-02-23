@@ -8,8 +8,17 @@ const routes = [
 		href: "/team",
 	},
 	{
+		title: "Activities",
+		href: "/activities",
+	},
+	{
 		title: "Chapters",
 		href: "/chapters",
+	},
+
+	{
+		title: "About Us ",
+		href: "/aboutus",
 	},
 	{
 		title: "Contact us",

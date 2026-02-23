@@ -1,0 +1,12 @@
+.footer {
+	background: linear-gradient(to bottom left, #01356800, #aad2ff00, #aad2ff);
+	height: 100%;
+	position: relative;
+	bottom: 0px;
+}
+.dark .footer {
+	background: linear-gradient(to bottom left, #01356800, #0c67cf00, #0878ef);
+	height: 100%;
+	position: relative;
+	bottom: 0px;
+}

@@ -1,6 +1,6 @@
 export default function ContactPage() {
 	return (
-		<div className="h-full">
+		<div className="py-8 md:py-20 ">
 			<ContactForm />
 		</div>
 	);
@@ -8,7 +8,7 @@ export default function ContactPage() {
 
 export function ContactForm({ title = "Contact us" }) {
 	return (
-		<section className="py-8 lg:py-8">
+		<section className="h-full py-8 lg:py-8 ">
 			<div className="max-w-8xl mx-auto">
 				<div className="xl:mx-64 2xl:mx-80">
 					<h1 className="mb-4 text-4xl font-bold lg:mb-7 lg:text-center lg:text-5xl lg:font-extrabold lg:leading-none">
@@ -19,38 +19,37 @@ export function ContactForm({ title = "Contact us" }) {
 					</p>
 				</div>
 			</div>
-			<div className="grid gap-y-6 md:grid-cols-12 md:gap-12">
-				<div className="flex flex-col justify-center md:col-span-6">
-					<h1 className="mb-4 text-3xl font-bold   md:text-center lg:text-4xl lg:font-extrabold lg:leading-none">
+			<div className="grid grid-cols-1 place-items-center px-20 md:grid-cols-2">
+				{/* Contact Info Section */}
+				<div className="flex flex-col text-center md:text-center">
+					<h1 className="mb-4 text-3xl font-bold lg:text-4xl lg:font-extrabold">
 						Reach out via Email
 					</h1>
-					<h1 className="mb-6 text-3xl font-semibold md:mb-12   md:text-center lg:text-4xl lg:leading-none">
-						ieee.essths@gmail.com
+					<h1 className="mb-6 text-3xl font-semibold md:mb-12">
+						essths@ieee.tn
 					</h1>
-					<h1 className="mb-4 text-3xl font-bold   md:text-center lg:text-4xl lg:font-extrabold lg:leading-none">
+					<h1 className="mb-4 text-3xl font-bold lg:text-4xl lg:font-extrabold">
 						Or call us
 					</h1>
-					<h1 className="mb-4 text-3xl font-semibold   md:text-center lg:text-4xl lg:leading-none">
-						+216 56 479 019
+					<h1 className="mb-4 text-3xl font-semibold lg:text-4xl">
+						+216 50 398 259
 					</h1>
 				</div>
 
-				<div className="md:col-span-6">
+				{/* Google Maps Section */}
+				<div className="flex w-full justify-center ">
 					<iframe
 						title="tsyp location"
 						src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12935.840417133557!2d10.5974361!3d35.8499818!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd8a6826eca57b%3A0xf698bd059d8e2d13!2s%C3%89cole%20sup%C3%A9rieure%20des%20sciences%20et%20de%20la%20technologie%20de%20Hammam%20Sousse!5e0!3m2!1sen!2stn!4v1688595702507!5m2!1sen!2stn"
 						className="aspect-video w-full rounded-2xl shadow-md"
-						// height="400"
-						style={{
-							border: 0,
-							// width: "100%",
-						}}
-						allowfullscreen=""
+						style={{ border: 0 }}
+						allowFullScreen
 						loading="lazy"
-						referrerpolicy="no-referrer-when-downgrade"
+						referrerPolicy="no-referrer-when-downgrade"
 					></iframe>
 				</div>
 			</div>
+
 			{false && (
 				<div className="max-w-8xl mx-auto px-4 lg:px-4">
 					<div className="mx-auto max-w-3xl rounded-2xl border-2 border-gray-50 p-4 shadow-md dark:border-gray-800 lg:p-8">
